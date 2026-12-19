@@ -1,6 +1,6 @@
 # Georgia Explorer Map
 
-**Try it live** — https://evolvedhow.github.io/fdex/
+**Try it live** — https://fairga.github.io/fdex/
 
 Georgia Explorer is an interactive map of Georgia's Congressional, State
 Senate, and State House districts. Search your address to find your

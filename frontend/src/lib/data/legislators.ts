@@ -1,4 +1,5 @@
 import yaml from 'js-yaml';
+import { dataUrl } from '../config/dataUrl';
 
 export interface Legislator {
   id: string;
@@ -31,7 +32,7 @@ export function loadLegislators(): Promise<LegislatorDb | null> {
   if (dbCache) return dbCache;
   dbCache = (async () => {
     try {
-      const res = await fetch(`${import.meta.env.BASE_URL}data/legislators.yml`);
+      const res = await fetch(dataUrl('legislators.yml'));
       if (!res.ok) return null;
       const text = await res.text();
       return yaml.load(text) as LegislatorDb;
@@ -95,7 +96,7 @@ async function loadPlan(chamber: Chamber): Promise<any> {
   let p = geoCache[chamber];
   if (!p) {
     p = (async () => {
-      const res = await fetch(`${import.meta.env.BASE_URL}data/${CURRENT_ENACTED[chamber]}`);
+      const res = await fetch(dataUrl(CURRENT_ENACTED[chamber]));
       if (!res.ok) throw new Error(`plan fetch failed: ${chamber}`);
       return res.json();
     })();

@@ -2,6 +2,7 @@
   import type mapboxgl from 'mapbox-gl';
   import type { AppConfig, DistrictPlan } from '../types';
   import { getMapState, getMapInstance, setHoveredDistrict, setPinnedLngLat, setIsPinned } from '../stores/state.svelte';
+  import { dataUrl } from '../config/dataUrl';
 
   interface Props {
     config: AppConfig;
@@ -63,7 +64,7 @@
     const m = getMapInstance();
     const plan = currentPlan();
     if (!plan || !m) return false;
-    const res = await fetch(`${import.meta.env.BASE_URL}data/${plan.geojson}`);
+    const res = await fetch(dataUrl(plan.geojson));
     const geojson = await res.json();
     const feature = geojson.features.find(
       (f: any) => parseInt(f.properties[plan.districtProp], 10) === num,

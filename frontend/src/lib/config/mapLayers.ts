@@ -1,5 +1,6 @@
 import type { AppConfig, DistrictPlan, Overlay } from '../types';
 import type mapboxgl from 'mapbox-gl';
+import { dataUrl } from './dataUrl';
 
 type SourceSpec = mapboxgl.SourceSpecification;
 type LayerSpec = mapboxgl.LayerSpecification;
@@ -21,24 +22,22 @@ function stopsToStep(property: string, stops: [number, string][], defaultColor: 
 export function generateSources(config: AppConfig): Record<string, SourceSpec> {
   const sources: Record<string, SourceSpec> = {};
 
-  const base = import.meta.env.BASE_URL;
-
   // District plan GeoJSON sources
   for (const plan of config.districtPlans) {
     sources[`src_${plan.id}`] = {
       type: 'geojson',
-      data: `${base}data/${plan.geojson}`,
+      data: dataUrl(plan.geojson),
     };
   }
 
   // Boundary sources
   sources['src_cities'] = {
     type: 'geojson',
-    data: `${base}data/${config.boundaries.cities.geojson}`,
+    data: dataUrl(config.boundaries.cities.geojson),
   };
   sources['src_counties'] = {
     type: 'geojson',
-    data: `${base}data/${config.boundaries.counties.geojson}`,
+    data: dataUrl(config.boundaries.counties.geojson),
   };
 
   // Precincts: local GeoJSON (built by fdp/scripts/build_precinct_geojson.py),
@@ -46,7 +45,7 @@ export function generateSources(config: AppConfig): Record<string, SourceSpec> {
   // tileset for data that's rebuilt as part of the regular data pipeline.
   sources['src_precinct'] = {
     type: 'geojson',
-    data: `${base}data/precinct_scored.geojson`,
+    data: dataUrl('precinct_scored.geojson'),
   };
 
   // Vector tileset sources (tract/block — too large for a GeoJSON source)

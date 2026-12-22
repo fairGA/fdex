@@ -6,7 +6,7 @@
   "scripts": {
     "sync": "bash ../scripts/sync_data.sh",
     "dev": "node scripts/bake-config.mjs && vite",
-    "prebuild": "bash ../scripts/sync_data.sh && node scripts/bake-config.mjs",
+    "prebuild": "node scripts/resolve-data.mjs && node scripts/bake-config.mjs",
     "build": "vite build",
     "postbuild": "node scripts/copy-assets.mjs",
     "preview": "vite preview"
